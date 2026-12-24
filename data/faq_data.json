@@ -1,0 +1,128 @@
+
+{
+  "pricing": {
+    "patterns": [
+      "price",
+      "cost",
+      "course fee",
+      "subscription",
+      "payment",
+      "how much does it cost",
+      "what are your plans"
+    ],
+    "responses": [
+      "LearnHub offers three plans: Basic (Free), Pro (Rs. 499/month), and Team (Rs. 999/month).",
+      "Our Pro plan costs Rs. 499 per month. The Basic plan is free."
+    ]
+  },
+  "refund": {
+    "patterns": [
+      "refund",
+      "money back",
+      "cancel subscription",
+      "return payment",
+      "get my money back"
+    ],
+    "responses": [
+      "Our demo refund policy allows refund requests within 7 days of purchase. Please contact support@learnhub.com."
+    ]
+  },
+  "courses": {
+    "patterns": [
+      "courses",
+      "available subjects",
+      "what can i learn",
+      "course catalog",
+      "study programs",
+      "available topics"
+    ],
+    "responses": [
+      "We offer Web Development, Data Science, Machine Learning, Android Development, Cloud Computing, and DSA courses."
+    ]
+  },
+  "certificate": {
+    "patterns": [
+      "certificate",
+      "course completion certificate",
+      "certification",
+      "download certificate",
+      "certificate verification"
+    ],
+    "responses": [
+      "A course completion certificate is available after meeting the course completion requirements."
+    ]
+  },
+  "login": {
+    "patterns": [
+      "login",
+      "sign in",
+      "forgot password",
+      "reset password",
+      "account access",
+      "cannot access account"
+    ],
+    "responses": [
+      "You can sign in using your registered email. If you forget your password, use the password reset option."
+    ]
+  },
+  "support": {
+    "patterns": [
+      "customer support",
+      "contact support",
+      "need help",
+      "report a problem",
+      "contact team",
+      "speak to someone"
+    ],
+    "responses": [
+      "You can contact our demo support team at support@learnhub.com."
+    ]
+  },
+  "mobile": {
+    "patterns": [
+      "mobile application",
+      "android app",
+      "ios app",
+      "phone application",
+      "download app"
+    ],
+    "responses": [
+      "LearnHub's demo service supports mobile access. Check the application website for availability."
+    ]
+  },
+  "offline": {
+    "patterns": [
+      "offline learning",
+      "download videos",
+      "watch without internet",
+      "offline access"
+    ],
+    "responses": [
+      "Offline video access is available for eligible subscription plans in this demo knowledge base."
+    ]
+  },
+  "duration": {
+    "patterns": [
+      "course duration",
+      "how long is the course",
+      "course hours",
+      "completion time",
+      "course validity"
+    ],
+    "responses": [
+      "Course duration depends on the selected program. Check the individual course description for details."
+    ]
+  },
+  "language": {
+    "patterns": [
+      "course language",
+      "hindi courses",
+      "english courses",
+      "available languages",
+      "subtitles"
+    ],
+    "responses": [
+      "The demo knowledge base lists English and Hindi as supported course languages."
+    ]
+  }
+}
