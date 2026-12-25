@@ -1,11 +1,17 @@
+
 from contextlib import closing
 from chatbot.database import DatabaseManager
 
 
 class FeedbackManager:
 
-    def __init__(self):
-        self.database = DatabaseManager()
+    def __init__(self, session_id=None):
+
+        self.session_id = session_id
+
+        self.database = DatabaseManager(
+            session_id=self.session_id
+        )
 
     def save_feedback(self, message_id, feedback):
 
@@ -20,7 +26,12 @@ class FeedbackManager:
                 UPDATE messages
                 SET feedback = ?
                 WHERE id = ?
-            """, (feedback, message_id))
+                AND session_id IS ?
+            """, (
+                feedback,
+                message_id,
+                self.session_id
+            ))
 
             conn.commit()
 
@@ -34,10 +45,14 @@ class FeedbackManager:
                 SELECT user_question, confidence, timestamp
                 FROM messages
                 WHERE intent IS NULL
+                AND session_id IS ?
                 ORDER BY timestamp DESC
-            """)
+            """, (self.session_id,))
 
-            return [dict(row) for row in cursor.fetchall()]
+            return [
+                dict(row)
+                for row in cursor.fetchall()
+            ]
 
     def get_frequent_questions(self):
 
@@ -46,11 +61,15 @@ class FeedbackManager:
             cursor = conn.execute("""
                 SELECT user_question, COUNT(*) AS frequency
                 FROM messages
+                WHERE session_id IS ?
                 GROUP BY user_question
                 ORDER BY frequency DESC
-            """)
+            """, (self.session_id,))
 
-            return [dict(row) for row in cursor.fetchall()]
+            return [
+                dict(row)
+                for row in cursor.fetchall()
+            ]
 
     def get_feedback_statistics(self):
 
@@ -66,7 +85,8 @@ class FeedbackManager:
                     COUNT(CASE WHEN feedback IS NULL
                         THEN 1 END) AS no_feedback
                 FROM messages
-            """)
+                WHERE session_id IS ?
+            """, (self.session_id,))
 
             return dict(cursor.fetchone())
 
@@ -76,6 +96,7 @@ if __name__ == "__main__":
     manager = FeedbackManager()
 
     print("Feedback Manager initialized successfully!")
+    print("Session-based feedback filtering enabled!")
 
     print("\nFeedback Statistics:")
     print(manager.get_feedback_statistics())

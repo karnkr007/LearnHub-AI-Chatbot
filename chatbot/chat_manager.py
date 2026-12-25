@@ -1,3 +1,4 @@
+
 from uuid import uuid4
 
 from chatbot.response_engine import ResponseEngine
@@ -6,9 +7,16 @@ from chatbot.database import DatabaseManager
 
 class ChatManager:
 
-    def __init__(self):
+    def __init__(self, session_id=None):
+
+        self.session_id = session_id
+
         self.response_engine = ResponseEngine()
-        self.database = DatabaseManager()
+
+        self.database = DatabaseManager(
+            session_id=self.session_id
+        )
+
         self.conversation_id = self.create_conversation()
 
     def create_conversation(self):
@@ -34,7 +42,7 @@ class ChatManager:
             user_input
         )
 
-        # Save conversation in SQLite
+        # Save message in the current session
         message_id = self.database.save_message(
             conversation_id=self.conversation_id,
             user_question=user_input,
@@ -58,7 +66,28 @@ class ChatManager:
         )
 
     def get_all_conversations(self):
+
+        # Retrieve messages belonging to this session
         return self.database.get_all_messages()
+
+    def select_conversation(self, conversation_id):
+
+        # Allow access only to conversations
+        # belonging to the current session
+
+        if conversation_id == self.conversation_id:
+            return True
+
+        history = self.database.get_conversation(
+            conversation_id
+        )
+
+        if not history:
+            return False
+
+        self.conversation_id = conversation_id
+
+        return True
 
 
 if __name__ == "__main__":

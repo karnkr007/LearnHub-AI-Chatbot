@@ -1,5 +1,6 @@
 
 import streamlit as st
+from uuid import uuid4
 
 from chatbot.chat_manager import ChatManager
 from chatbot.feedback_manager import FeedbackManager
@@ -13,12 +14,21 @@ st.set_page_config(
 )
 
 
-# Initialize session
+# Create a unique ID for every visitor
+if "visitor_id" not in st.session_state:
+    st.session_state.visitor_id = str(uuid4())
+
+
+# Initialize session-specific managers
 if "chat_manager" not in st.session_state:
-    st.session_state.chat_manager = ChatManager()
+    st.session_state.chat_manager = ChatManager(
+        session_id=st.session_state.visitor_id
+    )
 
 if "feedback_manager" not in st.session_state:
-    st.session_state.feedback_manager = FeedbackManager()
+    st.session_state.feedback_manager = FeedbackManager(
+        session_id=st.session_state.visitor_id
+    )
 
 
 manager = st.session_state.chat_manager
@@ -30,6 +40,8 @@ with st.sidebar:
 
     st.title("LearnHub")
     st.caption("Intelligent FAQ Assistant")
+
+    st.success("Private visitor session")
 
     if st.button("➕ New Conversation", width="stretch"):
         manager.start_new_conversation()
@@ -48,6 +60,9 @@ with st.sidebar:
         if conversation_id not in conversations:
             conversations[conversation_id] = message["user_question"]
 
+    if not conversations:
+        st.caption("No previous conversations.")
+
     for conversation_id, question in reversed(
         list(conversations.items())
     ):
@@ -57,17 +72,30 @@ with st.sidebar:
             key=f"chat_{conversation_id}",
             width="stretch"
         ):
-            manager.conversation_id = conversation_id
-            st.rerun()
+
+            if manager.select_conversation(conversation_id):
+                st.rerun()
+
+            else:
+                st.error("Conversation unavailable.")
 
     st.divider()
 
     st.subheader("System Information")
 
+    st.write("Version: 1.0")
     st.write("NLP: TF-IDF")
     st.write("Matching: Cosine Similarity")
     st.write("Database: SQLite")
     st.write("Framework: Streamlit")
+    st.write("Access: Multi-user sessions")
+
+    st.divider()
+
+    st.caption(
+        "Your history is limited to your active session. "
+        "It may not survive a page reload or server restart."
+    )
 
 
 # Main application
@@ -77,8 +105,13 @@ st.caption(
     "Your learning support assistant | Demo platform"
 )
 
+st.caption(
+    "This chatbot answers LearnHub-related FAQs. "
+    "Please avoid entering sensitive personal information."
+)
+
 chat_tab, analytics_tab = st.tabs(
-    ["💬 Chat", "📊 Analytics"]
+    ["💬 Chat", "📊 My Analytics"]
 )
 
 
@@ -109,7 +142,7 @@ with chat_tab:
 
             st.caption(
                 f"Intent: {intent} | "
-                f"Confidence: {confidence:.2f}"
+                f"Matching score: {confidence:.2f}"
             )
 
             col1, col2, col3 = st.columns([1, 1, 4])
@@ -121,10 +154,13 @@ with chat_tab:
                     key=f"helpful_{message['id']}",
                     help="Helpful response"
                 ):
-                    feedback.save_feedback(
+
+                    if feedback.save_feedback(
                         message["id"], "helpful"
-                    )
-                    st.rerun()
+                    ):
+                        st.rerun()
+                    else:
+                        st.error("Unable to save feedback.")
 
             with col2:
 
@@ -133,10 +169,13 @@ with chat_tab:
                     key=f"negative_{message['id']}",
                     help="Not helpful"
                 ):
-                    feedback.save_feedback(
+
+                    if feedback.save_feedback(
                         message["id"], "not_helpful"
-                    )
-                    st.rerun()
+                    ):
+                        st.rerun()
+                    else:
+                        st.error("Unable to save feedback.")
 
             with col3:
 
@@ -146,7 +185,8 @@ with chat_tab:
                     )
 
     user_input = st.chat_input(
-        "Ask your question about LearnHub..."
+        "Ask your question about LearnHub...",
+        max_chars=1000
     )
 
     if user_input and user_input.strip():
@@ -155,10 +195,14 @@ with chat_tab:
         st.rerun()
 
 
-# Analytics dashboard
+# Personal analytics dashboard
 with analytics_tab:
 
-    st.header("Chatbot Analytics")
+    st.header("My Chatbot Analytics")
+
+    st.caption(
+        "Statistics for your current visitor session only."
+    )
 
     stats = feedback.get_feedback_statistics()
 
@@ -186,7 +230,7 @@ with analytics_tab:
 
     st.divider()
 
-    st.subheader("Unanswered Questions")
+    st.subheader("My Unanswered Questions")
 
     unanswered = feedback.get_unanswered_questions()
 
@@ -200,7 +244,7 @@ with analytics_tab:
 
     st.divider()
 
-    st.subheader("Frequently Asked Questions")
+    st.subheader("My Frequently Asked Questions")
 
     frequent = feedback.get_frequent_questions()
 
