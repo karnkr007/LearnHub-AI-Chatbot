@@ -11,8 +11,8 @@
       "what are your plans"
     ],
     "responses": [
-      "LearnHub offers three plans: Basic (Free), Pro (Rs. 499/month), and Team (Rs. 999/month).",
-      "Our Pro plan costs Rs. 499 per month. The Basic plan is free."
+      "LearnHub's fictional demo pricing includes three plans: Basic (Free), Pro (Rs. 499/month), and Team (Rs. 999/month). No actual payments are accepted.",
+      "The demo Pro plan costs Rs. 499 per month, while the Basic plan is free. These prices are for demonstration purposes only."
     ]
   },
   "refund": {
@@ -24,7 +24,7 @@
       "get my money back"
     ],
     "responses": [
-      "Our demo refund policy allows refund requests within 7 days of purchase. Please contact support@learnhub.com."
+      "The fictional LearnHub refund policy allows refund requests within 7 days of purchase. This is a demonstration policy only. No actual payments or refunds are processed."
     ]
   },
   "courses": {
@@ -37,7 +37,7 @@
       "available topics"
     ],
     "responses": [
-      "We offer Web Development, Data Science, Machine Learning, Android Development, Cloud Computing, and DSA courses."
+      "The LearnHub demo course catalog includes Web Development, Data Science, Machine Learning, Android Development, Cloud Computing, and DSA. These are sample course listings."
     ]
   },
   "certificate": {
@@ -49,7 +49,7 @@
       "certificate verification"
     ],
     "responses": [
-      "A course completion certificate is available after meeting the course completion requirements."
+      "In the fictional LearnHub platform, a course completion certificate would be available after meeting the course requirements. This demo does not issue actual certificates."
     ]
   },
   "login": {
@@ -62,7 +62,7 @@
       "cannot access account"
     ],
     "responses": [
-      "You can sign in using your registered email. If you forget your password, use the password reset option."
+      "In the fictional LearnHub platform, users would sign in using their registered email and use the password reset option if needed. This chatbot demo does not require account registration or login."
     ]
   },
   "support": {
@@ -75,7 +75,7 @@
       "speak to someone"
     ],
     "responses": [
-      "You can contact our demo support team at support@learnhub.com."
+      "LearnHub is a demonstration chatbot and does not have a dedicated customer support team. You can use the chatbot feedback feature to report an unhelpful response."
     ]
   },
   "mobile": {
@@ -87,7 +87,7 @@
       "download app"
     ],
     "responses": [
-      "LearnHub's demo service supports mobile access. Check the application website for availability."
+      "The LearnHub chatbot can be accessed through a supported web browser. A dedicated Android or iOS mobile application is not currently available."
     ]
   },
   "offline": {
@@ -98,7 +98,7 @@
       "offline access"
     ],
     "responses": [
-      "Offline video access is available for eligible subscription plans in this demo knowledge base."
+      "The fictional LearnHub platform includes offline learning as a sample subscription feature. This chatbot demo does not provide downloadable course videos or offline learning services."
     ]
   },
   "duration": {
@@ -110,7 +110,7 @@
       "course validity"
     ],
     "responses": [
-      "Course duration depends on the selected program. Check the individual course description for details."
+      "In the fictional LearnHub platform, course duration would depend on the selected program. Actual course enrollment and delivery are not available in this demo."
     ]
   },
   "language": {
@@ -122,7 +122,7 @@
       "subtitles"
     ],
     "responses": [
-      "The demo knowledge base lists English and Hindi as supported course languages."
+      "The demo knowledge base lists English and Hindi as sample course languages. The current FAQ chatbot is primarily designed to understand English questions."
     ]
   }
 }
