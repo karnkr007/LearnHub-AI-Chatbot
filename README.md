@@ -224,7 +224,7 @@ This project demonstrates practical experience in:
 
 ## Author
 
-Nityanand Kumar
+KARN KUMAR
 
 Computer Science and Engineering Student  
 KIIT University
